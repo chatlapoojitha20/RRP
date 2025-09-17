@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Nursery Plant Shop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    .header {
+      background-color: #1a4d2e;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .nav-bar {
+      background-color: #2d8659;
+      padding: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+
+    .nav-bar ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-bar a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .nav-bar .top-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-bar .top-right a {
+      font-size: 16px;
+      color: white;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      padding: 5px;
+      border-radius: 20px;
+      width: 300px;
+    }
+
+    .search-bar input {
+      border: none;
+      padding: 8px;
+      border-radius: 15px;
+      width: 80%;
+      outline: none;
+    }
+
+    .search-bar button {
+      border: none;
+      background-color: #2d8659;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .banner {
+      height: 500px;
+      background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .banner h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .shop-button {
+      background-color: #2d8659;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .shop-button:hover {
+      background-color: #226b4d;
+    }
+
+    .slider-section {
+      padding: 50px 0;
+      background-color: #f0f0f0;
+    }
+
+    .slider-container {
+      width: 90%;
+      height: 600px;
+      margin: auto;
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-slider {
+      display: flex;
+      transition: transform 0.5s ease;
+      height: 100%;
+    }
+
+    .image-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .image-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prev,
+    .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 24px;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .categories {
+      padding: 60px 0;
+      background-color: #f5f5f5;
+    }
+
+    .category-slider {
+      display: flex;
+      overflow: hidden;
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 400px;
+    }
+
+    .category-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 400%;
+      height: 100%;
+    }
+
+    .category-card {
+      min-width: 100%;
+      position: relative;
+      height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-overlay a {
+      text-decoration: none;
+    }
+
+    .category-button {
+      background-color: #2d8659;
+      color: white;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .category-button:hover {
+      transform: scale(1.05);
+      background-color: #226b4d;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1a4d2e;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #1a4d2e;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 20px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: 10px;
+    }
+
+    .footer-section a {
+      color: white;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .banner h2 {
+        font-size: 36px;
+      }
+
+      .shop-button {
+        padding: 12px 25px;
+      }
+
+      .slider-container {
+        height: 300px;
+      }
+
+      .nav-bar ul {
+        display: none;
+      }
+
+      .search-bar {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Online Nursery Plant Shop</h1>
+  </header>
+
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="plants.html">Plants</a></li>
+      <li><a href="seeds.html">Seeds</a></li>
+      <li><a href="plants pots.html">Plant Pots</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="top-right">
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search plants..." />
+        <button onclick="performSearch()">Search</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner">
+    <div class="banner-content">
+      <h2>Welcome to Our Plant Nursery</h2>
+      <p>Discover our wide selection of beautiful plants for your home and garden</p>
+      <button class="shop-button" onclick="window.location.href='plants.html'">Shop Now</button>
+    </div>
+  </div>
+
+  <section class="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-slider">
+      <div class="category-track" id="categoryTrack">
+        <div class="category-card">
+          <img src="https://almanacplanting.com/cdn/shop/collections/Perennials_Collection-min.jpg" alt="Indoor Plants" />
+          <div class="category-overlay">
+            <a href="indoor-plants.html"><button class="category-button">Indoor Plants</button></a>
+          </div>
+        </div>
+        <div class="category-card">
+          <img src="https://potsplantersandmore.com/product_images/uploaded_images/outdoor-potted-plants.jpg" alt="Outdoor Plants" />
+          <div class="category-overlay">
+            <a href="outdoor-plants.html"><button class="category-button">Outdoor Plants</button></a>
+          </div>
+        </div>
+        <div class="category-card">
+          <img src="https://www.familyhandyman.com/wp-content/uploads/2024/09/8-Outdoor-Plants-to-Get-Ready-for-the-Fall_GettyImages-860591320_STedit.jpg" alt="Flowering Plants" />
+          <div class="category-overlay">
+            <a href="flowering-plants.html"><button class="category-button">Flowering Plants</button></a>
+          </div>
+        </div>
+        <div class="category-card">
+          <img src="https://th.bing.com/th/id/OIP.y5QQWH5ddEZpKfj_WmxmmQHaHa?rs=1&pid=ImgDetMain" alt="Plant Seeds" />
+          <div class="category-overlay">
+            <a href="seeds.html"><button class="category-button">Plant Seeds</button></a>
+          </div>
+        </div>
+        <div class="category-card">
+          <img src="https://m.media-amazon.com/images/I/81My6NaGamL.jpg" alt="Plant Pots" />
+          <div class="category-overlay">
+            <a href="plants pots.html"><button class="category-button">Plant Pots</button></a>
+          </div>
+        </div>
+      </div>
+      <!-- Navigation buttons -->
+      <button class="prev" onclick="moveCategoryPrev()">&#10094;</button>
+      <button class="next" onclick="moveCategoryNext()">&#10095;</button> 
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="shipping-info.html">Shipping Info</a></li>
+          <li><a href="returns-policy.html">Returns Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script>
+  // Category Slider
+  let catIndex = 0;
+  const track = document.getElementById("categoryTrack");
+  const categoryCards = document.querySelectorAll(".category-card");
+  const totalCategories = categoryCards.length;
+
+  function moveCategorySlide(step = 1) {
+    catIndex += step;
+    if (catIndex < 0) catIndex = totalCategories - 1;
+    else if (catIndex >= totalCategories) catIndex = 0;
+    track.style.transform = `translateX(-${catIndex * 100}%)`;
+  }
+
+  setInterval(() => moveCategorySlide(1), 5000); // Auto-slide
+
+  function moveCategoryPrev() {
+    moveCategorySlide(-1);
+  }
+
+  function moveCategoryNext() {
+    moveCategorySlide(1);
+  }
+
+  // Enhanced Search functionality
+  function performSearch() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+    if (!query) {
+      alert("Please enter a search term!");
+      return;
+    }
+
+    if (query.includes("seed")) {
+      window.location.href = "seeds.html";
+    } else if (query.includes("pots")) {
+      window.location.href = "plants pots.html";
+    } else if (query.includes("plant")) {
+      window.location.href = "plants.html";
+    } else {
+      // Fallback for general or unknown searches
+      window.location.href = `searchbar.html?q=${encodeURIComponent(query)}`;
+    }
+  }
+</script>
+
+
+
+ 
+</body>
+</html>
